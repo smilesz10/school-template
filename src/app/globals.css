@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+ * Default fallback CSS variables.
+ * At runtime, src/app/layout.tsx overrides these directly from school.config.ts,
+ * so changing primary/accent/background in config updates the entire site theme.
+ */
+:root {
+  --school-primary: #6b0f1a;
+  --school-accent: #166534;
+  --school-background: #ffffff;
+  --school-surface: #faf8f6;
+  --school-text: #1f1a1a;
+  --school-muted: #5c5252;
+
+  /* Derived shades computed dynamically via color-mix() */
+  --school-primary-dark: color-mix(in srgb, var(--school-primary) 76%, black);
+  --school-primary-deeper: color-mix(in srgb, var(--school-primary) 58%, black);
+  --school-primary-light: color-mix(in srgb, var(--school-primary) 82%, white);
+  --school-primary-soft: color-mix(in srgb, var(--school-primary) 8%, white);
+  --school-accent-dark: color-mix(in srgb, var(--school-accent) 80%, black);
+  --school-accent-light: color-mix(in srgb, var(--school-accent) 84%, white);
+  --school-accent-soft: color-mix(in srgb, var(--school-accent) 10%, white);
+  --school-border: color-mix(in srgb, var(--school-text) 12%, transparent);
+}
+
+@theme inline {
+  --color-primary: var(--school-primary);
+  --color-primary-dark: var(--school-primary-dark);
+  --color-primary-deeper: var(--school-primary-deeper);
+  --color-primary-light: var(--school-primary-light);
+  --color-primary-soft: var(--school-primary-soft);
+  --color-accent: var(--school-accent);
+  --color-accent-dark: var(--school-accent-dark);
+  --color-accent-light: var(--school-accent-light);
+  --color-accent-soft: var(--school-accent-soft);
+  --color-background: var(--school-background);
+  --color-surface: var(--school-surface);
+  --color-ink: var(--school-text);
+  --color-muted: var(--school-muted);
+  --color-line: var(--school-border);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-lora), ui-serif, Georgia, Cambria, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--school-background);
+  color: var(--school-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--school-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
